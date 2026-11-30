@@ -110,11 +110,34 @@ def hitung_fitur_turunan(f_dict):
 
 def bersihkan_data_bnba(file_path):
   """Membersihkan data mentah BNBA e-PPGBM sesuai aturan Tahap 4."""
-  df = pd.read_excel(file_path, sheet_name='Application List')
+  try:
+    df = pd.read_excel(file_path, sheet_name='Application List')
+  except ValueError as err:
+    if 'Application List' in str(err):
+      raise ValueError(
+          "Format berkas tidak sesuai standar e-PPGBM: sheet bernama 'Application List' tidak ditemukan."
+      ) from err
+    raise ValueError(
+        'Berkas Excel tidak dapat dibaca. Pastikan berkas tidak rusak dan berformat .xlsx/.xls.'
+    ) from err
+
+  kolom_wajib = {
+      'Kec', 'Pukesmas', 'Nama', 'Tgl Lahir', 'Tanggal Pengukuran',
+      'Berat', 'ZS TB/U', 'TB/U', 'BB/TB', 'Naik Berat Badan',
+  }
+  kolom_hilang = sorted(kolom_wajib - set(df.columns))
+  if kolom_hilang:
+    raise ValueError(
+        f"Kolom wajib e-PPGBM belum lengkap ({', '.join(kolom_hilang)}). Pastikan Anda mengunggah file BNBA e-PPGBM yang sesuai."
+    )
 
   # Filter wilayah Kota Padang jika ada kolom Kab/Kota
   if 'Kab/Kota' in df.columns:
     df = df[df['Kab/Kota'].astype(str).str.strip().str.upper() == 'KOTA PADANG']
+    if df.empty:
+      raise ValueError(
+          'Tidak ditemukan data wilayah KOTA PADANG di dalam berkas ini. Fitur unggah dikhususkan untuk Kota Padang (untuk uji daerah lain, gunakan menu Cek Manual).'
+      )
 
   # Standarisasi kolom numerik
   for kol in ['Berat', 'Tinggi', 'ZS BB/U', 'ZS TB/U', 'ZS BB/TB']:
@@ -141,6 +164,10 @@ def bersihkan_data_bnba(file_path):
       & (df['Usia_Bulan'] <= 60)
   )
   df = df[kondisi_valid].copy()
+  if df.empty:
+    raise ValueError(
+        'Tidak ada baris data balita yang valid setelah pembersihan (syarat: usia 0–60 bulan, berat ≤ 35 kg, dan Z-score TB/U antara -10 s.d. +10).'
+    )
 
   # Rapikan teks nama puskesmas & kecamatan
   df['Pukesmas'] = df['Pukesmas'].astype(str).str.strip().str.upper()
@@ -148,6 +175,10 @@ def bersihkan_data_bnba(file_path):
 
   # Cocokkan dengan kamus sasaran
   df = df[df['Pukesmas'].isin(SASARAN_DICT.keys())].copy()
+  if df.empty:
+    raise ValueError(
+        'Nama puskesmas di dalam berkas tidak cocok dengan daftar 24 Puskesmas Kota Padang. Untuk menguji data daerah lain, silakan gunakan menu Cek Manual.'
+    )
 
   # Kunci unik anak per bulan
   df = df.drop_duplicates(subset=['Nama', 'Tgl Lahir'])
@@ -216,6 +247,10 @@ def proses_file_baru(file_path, paket_model):
   agg['Skor_Urgensi'] = z_scores.mean(axis=1).round(2)
 
   # Prediksi Klaster K-Means via Pipeline (StandardScaler + KMeans)
+  if agg.empty:
+    raise ValueError(
+        'Data puskesmas kosong setelah diringkas, sehingga tidak dapat dipetakan ke model.'
+    )
   fts_model = paket_model['features']
   cluster_ids = paket_model['pipeline'].predict(agg[fts_model])
   agg['Kelompok_Prioritas'] = pd.Series(cluster_ids).map(paket_model['mapping'])

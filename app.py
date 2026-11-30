@@ -160,8 +160,14 @@ def upload():
             drift=drift_list,
             nama_file=file.filename,
         )
-      except Exception as e:
-        flash(f'Terjadi kendala saat membaca data: {str(e)}', 'danger')
+      except ValueError as e:
+        flash(str(e), 'danger')
+        return redirect(request.url)
+      except Exception:
+        flash(
+            'Berkas Excel tidak dapat dibaca atau rusak. Pastikan formatnya Microsoft Excel (.xlsx) standar e-PPGBM.',
+            'danger',
+        )
         return redirect(request.url)
     else:
       flash(
