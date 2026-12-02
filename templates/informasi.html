@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}Informasi, Arsitektur, &amp; Evaluasi Model — RANCAK GIZI{% endblock %}
+{% block title %}Tentang Model ML — RANCAK GIZI{% endblock %}
 
 {% block content %}
 
@@ -7,489 +7,480 @@
     <div class="col-lg-11">
         
         <!-- Header -->
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
-            <div>
-                <h4 class="fw-bold text-dark mb-1">Informasi Model, Arsitektur Sistem, &amp; Evaluasi</h4>
-                <p class="text-secondary small mb-0">Ringkasan lengkap rancangan solusi Machine Learning <strong>RANCAK GIZI</strong> Kota Padang (24 Puskesmas).</p>
-            </div>
+        <div class="mb-4">
+            <h4 class="fw-bold text-dark mb-1">Tentang Model ML, Peta Kelompok, &amp; Sistem Web</h4>
+            <p class="text-secondary small mb-0">Penjelasan singkat cara kerja sistem <strong>RANCAK GIZI</strong> Kota Padang (24 Puskesmas).</p>
         </div>
 
         <!-- 1. Latar Belakang & 2. Tujuan, Solusi -->
         <div class="row g-3 mb-4">
-            <div class="col-lg-6" id="sec-latar">
+            <div class="col-lg-6">
                 <div class="card card-saas p-4 h-100">
                     <h6 class="fw-bold text-dark text-uppercase small tracking-wide mb-2">
                         <span class="badge bg-success-subtle text-success me-1">1</span> Latar Belakang
                     </h6>
                     <ul class="text-secondary small mb-0 ps-3" style="line-height: 1.65;">
-                        <li class="mb-1">Dinkes Kota Padang memiliki anggaran, tenaga gizi, dan PMT yang terbatas sehingga bantuan tidak boleh dibagi rata ke seluruh wilayah.</li>
-                        <li class="mb-1">Mengurutkan 1 kolom di Excel saja (misal jumlah kasus) berisiko melewatkan wilayah dengan kasus sedikit tetapi sangat parah, seperti <strong>Puskesmas Alai</strong> (<code>0,85%</code> sasaran, namun <code>44,4%</code> sangat pendek).</li>
-                        <li>Data BNBA e-PPGBM Maret–Mei 2026 (<code>4.603</code> baris &rarr; <code>4.471</code> valid, <code>2.417</code> anak unik di <code>24</code> puskesmas) juga memuat anomali entri serta fluktuasi pelaporan bulanan (misal Lubuk Kilangan <code>34 &rarr; 33 &rarr; 160</code>).</li>
+                        <li class="mb-1">Anggaran, petugas gizi, dan makanan tambahan di Dinkes Padang terbatas, jadi bantuan tidak boleh dibagi rata ke semua wilayah.</li>
+                        <li class="mb-1">Kalau hanya mengurutkan jumlah kasus di Excel, puskesmas yang kasusnya sedikit tetapi parah bisa terlewat—contohnya <strong>Puskesmas Alai</strong> (kasus cuma <code>0,85%</code>, tetapi <code>44,4%</code> sangat pendek).</li>
+                        <li>Data anak Maret–Mei 2026 (<code>4.603</code> &rarr; <code>4.471</code> baris bersih dari <code>2.417</code> anak di <code>24</code> puskesmas, <code>11</code> kecamatan, <code>103</code> kelurahan) juga memuat salah ketik dan lonjakan laporan antarbulan.</li>
                     </ul>
                 </div>
             </div>
 
-            <div class="col-lg-6" id="sec-tujuan">
+            <div class="col-lg-6">
                 <div class="card card-saas p-4 h-100" style="background-color: var(--rg-primary-light); border-color: var(--rg-primary-subtle);">
                     <h6 class="fw-bold text-dark text-uppercase small tracking-wide mb-2">
                         <span class="badge bg-success text-white me-1">2</span> Tujuan &amp; Solusi
                     </h6>
-                    <p class="text-dark small mb-2" style="line-height: 1.6;">
-                        Membangun sistem pendukung keputusan <strong>RANCAK GIZI</strong> untuk memeringkat dan memetakan prioritas intervensi di <strong>24 puskesmas</strong> (11 kecamatan, 103 kelurahan) Kota Padang—bukan alat diagnosis anak per individu.
-                    </p>
-                    <ul class="text-dark small mb-0 ps-3" style="line-height: 1.6;">
-                        <li class="mb-1"><strong>Menjawab "Siapa Didahulukan?":</strong> lewat <em>Skor Urgensi</em> komposit dan peringkat <code>1–24</code> (<code>Tingkat 1–3</code>).</li>
-                        <li><strong>Menjawab "Masalah &amp; Tindakannya Apa?":</strong> lewat pemetaan klaster <code>Prioritas 1–3</code>, deteksi pergeseran bulanan, simulasi Cek Manual, dan ekspor Excel.</li>
+                    <ul class="text-dark small mb-0 ps-3" style="line-height: 1.65;">
+                        <li class="mb-1">Membuat alat bantu bagi Dinkes untuk mengurutkan dan mengelompokkan <strong>24 puskesmas</strong>—bukan alat untuk mengecek sakit anak satu per satu.</li>
+                        <li class="mb-1"><strong>Menjawab "Siapa Didahulukan?":</strong> lewat <em>Skor Urgensi</em> dan peringkat <code>1–24</code> (<strong>Tingkat 1–3</strong>).</li>
+                        <li><strong>Menjawab "Masalah &amp; Bantuannya Apa?":</strong> lewat 3 kelompok K-Means (<strong>Prioritas 1–3</strong>), pemantauan data bulanan, Cek Manual, dan unduh Excel.</li>
                     </ul>
                 </div>
             </div>
         </div>
 
-        <!-- 3. Alur Pengembangan -->
-        <div class="card card-saas p-4 mb-4" id="sec-alur-dev">
+        <!-- 3. Alur Pengembangan & Cara Kerja Sistem -->
+        <div class="card card-saas p-4 mb-4">
             <h6 class="fw-bold text-dark text-uppercase small tracking-wide mb-3">
-                <span class="badge bg-success-subtle text-success me-1">3</span> Alur Pengembangan (Notebook &rarr; Sistem Web)
+                <span class="badge bg-success-subtle text-success me-1">3</span> Alur Pembuatan &amp; Cara Kerja Sistem
             </h6>
-            <div class="row g-2 small">
+
+            <div class="small fw-bold text-dark mb-2">A. Urutan Pembuatan Model (Dari Data Mentah ke Web)</div>
+            <div class="row g-2 small mb-3">
                 <div class="col-md-2 col-6">
                     <div class="p-2 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
-                        <div class="fw-bold text-success mb-1">1. Data &amp; EDA</div>
-                        <div class="text-secondary" style="font-size: 0.78rem;">Gabung BNBA Maret–Mei + rekap Dinkes; temukan anomali &amp; lonjakan kasus.</div>
+                        <div class="fw-bold text-success mb-1">1. Cek Data Awal</div>
+                        <div class="text-secondary" style="font-size: 0.77rem;">Gabung data anak Maret–Mei + rekap Dinkes; cari salah ketik &amp; lonjakan.</div>
                     </div>
                 </div>
                 <div class="col-md-2 col-6">
                     <div class="p-2 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
-                        <div class="fw-bold text-success mb-1">2. Pembersihan</div>
-                        <div class="text-secondary" style="font-size: 0.78rem;">Gram&rarr;kg, usia 0–60 bln, <code>|Z|&le;10</code>, berat &le;35kg, buang 2 duplikat.</div>
+                        <div class="fw-bold text-success mb-1">2. Bersihkan Data</div>
+                        <div class="text-secondary" style="font-size: 0.77rem;">Perbaiki berat gram&rarr;kg, usia 0–60 bln, buang angka aneh &amp; data ganda.</div>
                     </div>
                 </div>
                 <div class="col-md-2 col-6">
                     <div class="p-2 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
-                        <div class="fw-bold text-success mb-1">3. 8 Fitur</div>
-                        <div class="text-secondary" style="font-size: 0.78rem;">Ringkas jadi 5 indikator dasar + 3 fitur turunan gizi (rata-rata 3 bln).</div>
+                        <div class="fw-bold text-success mb-1">3. Buat 8 Fitur</div>
+                        <div class="text-secondary" style="font-size: 0.77rem;">Ringkas jadi 5 angka utama + 3 angka gabungan (rata-rata 3 bln).</div>
                     </div>
                 </div>
                 <div class="col-md-2 col-6">
                     <div class="p-2 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
-                        <div class="fw-bold text-success mb-1">4. Pemodelan</div>
-                        <div class="text-secondary" style="font-size: 0.78rem;"><code>StandardScaler</code> + uji K-Means, Ward, K-Medoids, GMM, serta <code>K=2,3,4</code>.</div>
+                        <div class="fw-bold text-success mb-1">4. Latih Model</div>
+                        <div class="text-secondary" style="font-size: 0.77rem;">Samakan skala angka, lalu bandingkan beberapa metode &amp; jumlah kelompok.</div>
                     </div>
                 </div>
                 <div class="col-md-2 col-6">
                     <div class="p-2 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
-                        <div class="fw-bold text-success mb-1">5. Evaluasi</div>
-                        <div class="text-secondary" style="font-size: 0.78rem;">6 metrik (Sil, DBI, CH, Elbow, ARI antarperiode, 300x Bootstrap) + peta PCA.</div>
+                        <div class="fw-bold text-success mb-1">5. Uji Hasil</div>
+                        <div class="text-secondary" style="font-size: 0.77rem;">Cek mutu dengan 6 ukuran uji, acak ulang 300x, dan gambar peta 2D.</div>
                     </div>
                 </div>
                 <div class="col-md-2 col-6">
                     <div class="p-2 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
-                        <div class="fw-bold text-success mb-1">6. Integrasi Web</div>
-                        <div class="text-secondary" style="font-size: 0.78rem;">Simpan pipeline ke <code>.pkl</code> &amp; sambungkan ke Flask (<code>app.py</code>).</div>
+                        <div class="fw-bold text-success mb-1">6. Pasang ke Web</div>
+                        <div class="text-secondary" style="font-size: 0.77rem;">Simpan model ke file <code>.pkl</code> dan sambungkan ke web Flask.</div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- 4. Alur Rekomendasi (Flow Sistem) -->
-        <div class="card card-saas p-4 mb-4" id="sec-alur-rek">
-            <h6 class="fw-bold text-dark text-uppercase small tracking-wide mb-3">
-                <span class="badge bg-success-subtle text-success me-1">4</span> Alur Rekomendasi (Flow Sistem saat Dipakai)
-            </h6>
+            <div class="small fw-bold text-dark mb-2">B. Cara Kerja Saat Web Dipakai Pengguna</div>
             <div class="row g-2 small mb-2">
                 <div class="col-md-3 col-6">
                     <div class="p-2 rounded-3 h-100" style="background-color: #f8fafc; border: 1px solid var(--rg-border);">
-                        <div class="fw-bold text-dark mb-1">A. Input Pengguna</div>
-                        <div class="text-secondary" style="font-size: 0.78rem;">Unggah Excel BNBA bulan baru (<code>/upload</code>) atau isi 5 indikator di <code>/cek-manual</code>.</div>
+                        <div class="fw-bold text-dark mb-1">1. Masukkan Data</div>
+                        <div class="text-secondary" style="font-size: 0.77rem;">Unggah Excel bulan baru (<code>/upload</code>) atau ketik 5 angka (<code>/cek-manual</code>).</div>
                     </div>
                 </div>
                 <div class="col-md-3 col-6">
                     <div class="p-2 rounded-3 h-100" style="background-color: #f8fafc; border: 1px solid var(--rg-border);">
-                        <div class="fw-bold text-dark mb-1">B. Hitung 8 Fitur</div>
-                        <div class="text-secondary" style="font-size: 0.78rem;"><code>model_helper.py</code> membersihkan data &amp; menghitung otomatis 3 fitur turunan.</div>
+                        <div class="fw-bold text-dark mb-1">2. Hitung Otomatis</div>
+                        <div class="text-secondary" style="font-size: 0.77rem;">Sistem membersihkan data dan langsung menghitung 3 angka tambahan (total 8 fitur).</div>
                     </div>
                 </div>
                 <div class="col-md-3 col-6">
                     <div class="p-2 rounded-3 h-100" style="background-color: #f8fafc; border: 1px solid var(--rg-border);">
-                        <div class="fw-bold text-dark mb-1">C. Prediksi &amp; Skor</div>
-                        <div class="text-secondary" style="font-size: 0.78rem;"><code>pipeline.predict()</code> memetakan klaster K-Means + hitung Skor Urgensi &amp; <em>Drift SD</em>.</div>
+                        <div class="fw-bold text-dark mb-1">3. Kelompokkan &amp; Nilai</div>
+                        <div class="text-secondary" style="font-size: 0.77rem;">Model memilih kelompok prioritas, menghitung Skor Urgensi, &amp; cek perubahan data.</div>
                     </div>
                 </div>
                 <div class="col-md-3 col-6">
                     <div class="p-2 rounded-3 h-100" style="background-color: #f8fafc; border: 1px solid var(--rg-border);">
-                        <div class="fw-bold text-dark mb-1">D. Usulan Tindakan</div>
-                        <div class="text-secondary" style="font-size: 0.78rem;">Indikator menonjol (<code>Z &ge; +0,5 SD</code>) dipetakan berbasis aturan (<em>rule-based</em>).</div>
+                        <div class="fw-bold text-dark mb-1">4. Tampilkan Saran</div>
+                        <div class="text-secondary" style="font-size: 0.77rem;">Masalah yang paling tinggi di kelompok itu dipasangkan ke usulan tindakan.</div>
                     </div>
                 </div>
             </div>
             <div class="text-secondary" style="font-size: 0.78rem;">
                 <i class="bi bi-info-circle me-1 text-primary"></i>
-                <strong>Catatan transparansi:</strong> Usulan tindakan disusun menggunakan aturan berbasis indikator dominan (mengacu tata laksana umum gizi puskesmas Kemenkes, bukan AI generatif) dan tetap memerlukan validasi ahli gizi Dinkes.
+                <strong>Catatan jujur:</strong> Usulan tindakan disusun memakai aturan tetap sesuai pedoman umum gizi puskesmas (bukan AI yang mengarang kalimat), dan tetap perlu dicek ahli gizi Dinkes.
             </div>
         </div>
 
-        <!-- 5. Metode & Alasan + 6. Algoritma yang Dipakai -->
-        <div class="row g-3 mb-4">
-            <div class="col-lg-6" id="sec-metode">
-                <div class="card card-saas p-4 h-100">
-                    <h6 class="fw-bold text-dark text-uppercase small tracking-wide mb-2">
-                        <span class="badge bg-success-subtle text-success me-1">5</span> Metode yang Dipakai &amp; Alasan
-                    </h6>
-                    <ul class="text-secondary small mb-0 ps-3" style="line-height: 1.65;">
-                        <li class="mb-1"><strong>Unsupervised Learning (Klasterisasi):</strong> Dipilih karena tidak ada label baku "Prioritas 1/2/3" dari Dinkes. Topik awal klasifikasi (<em>Random Forest</em>) ditinggalkan karena labelnya berasal dari rumus buatan sendiri.</li>
-                        <li class="mb-1"><strong>Rata-rata 3 Bulan:</strong> Meredam lonjakan pelaporan sesaat di satu bulan tertentu agar peringkat stabil.</li>
-                        <li><strong>StandardScaler (Z-score):</strong> Menyamakan skala fitur agar indikator bernilai puluhan (~40%) tidak mendominasi indikator satuan (~3%).</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="col-lg-6" id="sec-algoritma">
-                <div class="card card-saas p-4 h-100">
-                    <h6 class="fw-bold text-dark text-uppercase small tracking-wide mb-2">
-                        <span class="badge bg-success-subtle text-success me-1">6</span> Algoritma yang Dipakai
-                    </h6>
-                    <ul class="text-secondary small mb-0 ps-3" style="line-height: 1.65;">
-                        <li class="mb-1"><strong>Model Final:</strong> <code>Pipeline(StandardScaler &rarr; KMeans(n_clusters=3, n_init=30, random_state=42))</code> pada ruang <strong>8 fitur</strong>.</li>
-                        <li class="mb-1"><strong>Alasan memilih K-Means (K=3):</strong> Pusat klaster (<em>centroid</em>) mudah diinterpretasikan sebagai profil masalah, mendukung 3 tingkat kebijakan Dinkes (Silhouette tertinggi &amp; siku Elbow di K=3), serta memiliki fungsi <code>.predict()</code> untuk data baru di web.</li>
-                        <li><strong>Pembanding:</strong> <code>Hierarchical Ward</code> menghasilkan klaster identik (<code>15/6/3</code>) tetapi tanpa <code>.predict()</code>; sedangkan <code>GMM</code> menumpuk (<code>14/9/1</code>) dan <code>K-Medoids</code> menurunkan metrik.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <!-- 7. Indikator, Fitur, dan Metrik -->
-        <div class="card card-saas p-4 mb-4" id="sec-fitur">
+        <!-- 4. Keputusan Pemodelan & Fitur (Total 8 Fitur) -->
+        <div class="card card-saas p-4 mb-4">
             <h6 class="fw-bold text-dark text-uppercase small tracking-wide mb-3">
-                <span class="badge bg-success-subtle text-success me-1">7</span> Indikator, Fitur (Total 8), &amp; Metrik Evaluasi
+                <span class="badge bg-success-subtle text-success me-1">4</span> Alasan Pilihan Model &amp; 8 Fitur yang Dipakai
             </h6>
+
+            <div class="row g-2 small mb-3">
+                <div class="col-md-3 col-6">
+                    <div class="p-2 rounded-3 h-100" style="background-color: #f8fafc; border: 1px solid var(--rg-border);">
+                        <div class="fw-bold text-dark mb-1">K-Means (3 Kelompok)</div>
+                        <div class="text-secondary" style="font-size: 0.77rem;">Dipakai karena tidak ada kunci jawaban baku dari Dinkes; ciri tiap kelompok mudah dibaca &amp; bisa memproses data baru di web.</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="p-2 rounded-3 h-100" style="background-color: #f8fafc; border: 1px solid var(--rg-border);">
+                        <div class="fw-bold text-dark mb-1">Rata-rata 3 Bulan</div>
+                        <div class="text-secondary" style="font-size: 0.77rem;">Supaya peringkat tidak tertipu lonjakan laporan 1 bulan saja (misal Lubuk Kilangan <code>34 &rarr; 33 &rarr; 160</code>).</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="p-2 rounded-3 h-100" style="background-color: #f8fafc; border: 1px solid var(--rg-border);">
+                        <div class="fw-bold text-dark mb-1">Penyama Skala Angka</div>
+                        <div class="text-secondary" style="font-size: 0.77rem;">Semua angka disamakan ukurannya supaya angka puluhan (~40%) tidak mengalahkan angka satuan (~3%).</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="p-2 rounded-3 h-100" style="background-color: #f8fafc; border: 1px solid var(--rg-border);">
+                        <div class="fw-bold text-dark mb-1">Pakai 8 Fitur Penuh</div>
+                        <div class="text-secondary" style="font-size: 0.77rem;">Semua 8 indikator dipertahankan utuh saat melatih model agar tidak ada informasi gizi yang hilang.</div>
+                    </div>
+                </div>
+            </div>
+
             <div class="row g-3 small">
-                <div class="col-lg-7">
+                <div class="col-lg-6">
                     <div class="p-3 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
-                        <div class="fw-bold text-dark mb-2">5 Indikator Dasar + 3 Fitur Turunan <span class="text-muted fw-normal">(makin tinggi = makin buruk)</span></div>
-                        <ol class="text-secondary mb-2 ps-3" style="line-height: 1.55;">
-                            <li><strong>Kasus per sasaran balita (%):</strong> proporsi kasus tercatat terhadap total balita sasaran.</li>
-                            <li><strong>Persen sangat pendek (%):</strong> porsi balita kategori <em>severe stunting</em> (TB/U).</li>
-                            <li><strong>Persen stunting + kurus (%):</strong> beban ganda stunting &amp; gizi kurang/buruk (BB/TB).</li>
-                            <li><strong>Persen berat tidak naik (%):</strong> balita dengan status pertumbuhan <code>T</code> di posyandu.</li>
-                            <li><strong>Persen bumil KEK (%):</strong> persentase ibu hamil Kurang Energi Kronis (rekap Dinkes).</li>
-                            <li><strong>Indeks keparahan rata-rata:</strong> rerata dari indikator (2), (3), dan (4).</li>
-                            <li><strong>Interaksi beban kasus &times; keparahan:</strong> perkalian (1) &times; (6) untuk menangkap risiko ganda.</li>
-                            <li><strong>Keparahan antropometri terburuk:</strong> nilai maksimum antara (2) dan (3).</li>
+                        <div class="fw-bold text-dark mb-2">5 Indikator Utama <span class="text-muted fw-normal">(makin besar = makin gawat)</span></div>
+                        <ol class="text-secondary mb-0 ps-3" style="line-height: 1.6;">
+                            <li><strong>Kasus per sasaran balita (%):</strong> banyaknya kasus tercatat dibanding jumlah balita di wilayah itu.</li>
+                            <li><strong>Persen sangat pendek (%):</strong> porsi balita yang stuntingnya sudah tergolong parah.</li>
+                            <li><strong>Persen stunting + kurus (%):</strong> balita yang mengalami dua masalah sekaligus (pendek dan kurus).</li>
+                            <li><strong>Persen berat tidak naik (%):</strong> balita yang berat badannya mandek saat ditimbang di posyandu (status <code>T</code>).</li>
+                            <li><strong>Persen bumil KEK (%):</strong> persentase ibu hamil kurang gizi kronis (dari rekap Dinkes).</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="p-3 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
+                        <div class="fw-bold text-dark mb-2">3 Fitur Tambahan (Gabungan)</div>
+                        <ol class="text-secondary mb-2 ps-3" start="6" style="line-height: 1.6;">
+                            <li><strong>Rata-rata tingkat keparahan:</strong> nilai rata-rata dari indikator (2), (3), dan (4).</li>
+                            <li><strong>Gabungan banyak kasus &times; keparahan:</strong> perkalian (1) &times; (6) untuk melihat wilayah yang kasusnya banyak sekaligus berat.</li>
+                            <li><strong>Kondisi paling parah:</strong> mengambil nilai tertinggi antara indikator (2) dan (3).</li>
                         </ol>
                         <div class="text-muted" style="font-size: 0.76rem;">
-                            <em>Catatan:</em> 3 fitur turunan tidak membawa data baru, melainkan menekankan aspek keparahan sesuai kebutuhan Dinkes.
+                            <i class="bi bi-exclamation-circle me-1"></i>
+                            <em>Catatan jujur:</em> 3 fitur tambahan ini dihitung dari 5 indikator utama (bukan data baru), dibuat agar model lebih peka pada kondisi yang paling parah.
                         </div>
-                    </div>
-                </div>
-                <div class="col-lg-5">
-                    <div class="p-3 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
-                        <div class="fw-bold text-dark mb-2">6 Metrik Evaluasi (Pengganti "Akurasi")</div>
-                        <ul class="text-secondary mb-0 ps-3" style="line-height: 1.65;">
-                            <li><strong>Silhouette Score:</strong> kejelasan pemisahan antarkelompok (<code>-1</code> s.d. <code>+1</code>).</li>
-                            <li><strong>Davies-Bouldin Index (DBI):</strong> jarak dalam kelompok vs antar kelompok (<code>&lt; 1,0</code> baik).</li>
-                            <li><strong>Calinski-Harabasz (CH):</strong> rasio sebaran antar vs dalam klaster (makin besar makin baik).</li>
-                            <li><strong>Elbow (Inertia):</strong> mencari tekukan jumlah kelompok <code>K</code> terbaik.</li>
-                            <li><strong>ARI Antarperiode:</strong> konsistensi pola bulan Maret–April vs Mei.</li>
-                            <li><strong>Bootstrap BNBA (300x):</strong> ketahanan klaster saat sampel anak diacak ulang 300 kali.</li>
-                        </ul>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 8. Hasil Evaluasi -->
-        <div id="sec-evaluasi">
-            <!-- Kartu Metrik Evaluasi Model K-Means 8 Fitur -->
-            <div class="card card-saas p-4 mb-4">
-                <h6 class="fw-bold text-dark text-uppercase small tracking-wide mb-3">
-                    <span class="badge bg-success-subtle text-success me-1">8</span> Hasil Evaluasi Model K-Means (Pipeline 8 Fitur)
-                </h6>
-
-                <div class="row g-3 mb-3">
-                    <div class="col-md-3 col-6">
-                        <div class="p-3 rounded-3" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
-                            <div class="text-secondary small fw-bold">SILHOUETTE SCORE</div>
-                            <div class="fs-2 fw-bold text-dark my-1">0,326</div>
-                            <small class="text-warning fw-semibold d-block" style="color: #b45309 !important;"><i class="bi bi-arrow-up-right me-1"></i>Lemah (Naik dari 0,268)</small>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-6">
-                        <div class="p-3 rounded-3" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
-                            <div class="text-secondary small fw-bold">DAVIES-BOULDIN (DBI)</div>
-                            <div class="fs-2 fw-bold text-dark my-1">0,994</div>
-                            <small class="text-success fw-semibold d-block"><i class="bi bi-check-circle me-1"></i>Baik &lt; 1,0 (dari 1,234)</small>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-6">
-                        <div class="p-3 rounded-3" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
-                            <div class="text-secondary small fw-bold">CALINSKI-HARABASZ</div>
-                            <div class="fs-2 fw-bold text-dark my-1">12,2</div>
-                            <small class="text-success fw-semibold d-block"><i class="bi bi-arrow-up-right me-1"></i>Naik dari 8,6</small>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-6">
-                        <div class="p-3 rounded-3" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
-                            <div class="text-secondary small fw-bold">BOOTSTRAP BNBA (300x)</div>
-                            <div class="fs-2 fw-bold text-dark my-1">98,6%</div>
-                            <small class="text-success fw-semibold d-block"><i class="bi bi-shield-check me-1"></i>Stabil Sampel Anak &bull; ARI 0,96</small>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="alert border-0 rounded-3 p-3 mb-0" style="background-color: #f1f5f9;">
-                    <div class="d-flex gap-2">
-                        <i class="bi bi-info-circle-fill text-primary mt-1"></i>
-                        <div class="small text-secondary">
-                            <strong class="text-dark">Penyempurnaan Melalui Feature Engineering:</strong><br>
-                            Fitur turunan menekankan keparahan sesuai kebutuhan Dinkes. Metrik naik pada ruang 8 fitur, dan kestabilan naik jelas. Hasilnya, 24 puskesmas terbagi menjadi kelompok kondisi paling parah (3 faskes: Alai, Bungus, Nanggalo), kelompok beban kasus tinggi (6 faskes), dan kelompok pemantauan rutin (15 faskes).
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tabel Perbandingan Eksperimen Multi-Algoritma -->
-            <div class="card card-saas p-4 mb-4">
-                <h6 class="fw-bold text-dark text-uppercase small tracking-wide mb-3">
-                    <i class="bi bi-cpu-fill me-2" style="color: var(--rg-primary);"></i>Eksperimen Algoritma &amp; Pemilihan Model Terbaik (K=3)
-                </h6>
-                <div class="table-responsive">
-                    <table class="table-saas">
-                        <thead>
-                            <tr>
-                                <th>Model / Algoritma</th>
-                                <th>Fitur Input</th>
-                                <th class="text-center">Silhouette &uarr;</th>
-                                <th class="text-center">DBI &darr;</th>
-                                <th class="text-center">CH &uarr;</th>
-                                <th>Distribusi Klaster</th>
-                                <th>Status Keputusan</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr class="table-success" style="background-color: rgba(34, 197, 94, 0.08);">
-                                <td class="fw-bold text-dark">
-                                    <i class="bi bi-award-fill text-success me-1"></i> K-Means + Feature Eng.
-                                </td>
-                                <td>8 (5 dasar + 3 turunan)</td>
-                                <td class="text-center fw-bold text-success">0,326</td>
-                                <td class="text-center fw-bold text-success">0,994</td>
-                                <td class="text-center fw-bold text-success">12,2</td>
-                                <td>15 / 6 / 3</td>
-                                <td><span class="badge bg-success-subtle text-success border border-success-subtle">Model Terpilih (Web DSS)</span></td>
-                            </tr>
-                            <tr>
-                                <td class="fw-bold text-dark">Hierarchical Ward (8 Fitur)</td>
-                                <td>8 (5 dasar + 3 turunan)</td>
-                                <td class="text-center">0,326</td>
-                                <td class="text-center">0,994</td>
-                                <td class="text-center">12,2</td>
-                                <td>15 / 6 / 3</td>
-                                <td><span class="badge bg-info-subtle text-info border border-info-subtle">Identik (Tanpa .predict())</span></td>
-                            </tr>
-                            <tr>
-                                <td class="fw-bold text-dark">K-Means Baseline (Model Awal)</td>
-                                <td>5 indikator dasar</td>
-                                <td class="text-center">0,268</td>
-                                <td class="text-center">1,234</td>
-                                <td class="text-center">8,6</td>
-                                <td>14 / 6 / 4</td>
-                                <td><span class="badge bg-secondary-subtle text-secondary border">Baseline Lama</span></td>
-                            </tr>
-                            <tr>
-                                <td class="fw-bold text-dark">K-Medoids / PAM</td>
-                                <td>5 indikator dasar</td>
-                                <td class="text-center">0,195</td>
-                                <td class="text-center">1,738</td>
-                                <td class="text-center">5,5</td>
-                                <td>11 / 7 / 6</td>
-                                <td><span class="badge bg-danger-subtle text-danger border border-danger-subtle">Ditolak (Metrik Turun)</span></td>
-                            </tr>
-                            <tr>
-                                <td class="fw-bold text-dark">Gaussian Mixture Model (GMM Spherical)</td>
-                                <td>5 indikator dasar</td>
-                                <td class="text-center">0,163</td>
-                                <td class="text-center">1,164</td>
-                                <td class="text-center">6,0</td>
-                                <td>14 / 9 / 1</td>
-                                <td><span class="badge bg-danger-subtle text-danger border border-danger-subtle">Ditolak (Klaster Menumpuk 1)</span></td>
-                            </tr>
-                            <tr>
-                                <td class="fw-bold text-dark">DBSCAN (Grid Search eps=0,8&ndash;3,0)</td>
-                                <td>5 &amp; 8 fitur</td>
-                                <td class="text-center">-0,035 &ndash; 0,018</td>
-                                <td class="text-center">&mdash;</td>
-                                <td class="text-center">&mdash;</td>
-                                <td>8&ndash;12 noise / 1 klaster</td>
-                                <td><span class="badge bg-danger-subtle text-danger border border-danger-subtle">Ditolak (Buang Data Kritis)</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- 6 Dimensi Pengujian Model & Penjelasan Ilmiah -->
-            <div class="card card-saas p-4 mb-4">
-                <h6 class="fw-bold text-dark text-uppercase small tracking-wide mb-3">
-                    <i class="bi bi-check2-all me-2" style="color: var(--rg-primary);"></i>Enam Dimensi Pengujian Model &amp; Interpretasi
-                </h6>
-
-                <div class="table-responsive mb-3">
-                    <table class="table-saas">
-                        <thead>
-                            <tr>
-                                <th style="width: 50px;">#</th>
-                                <th>Nama Metrik / Uji</th>
-                                <th>Pertanyaan yang Dijawab</th>
-                                <th>Hasil Empiris</th>
-                                <th>Interpretasi Keputusan</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="text-center fw-bold text-muted">1</td>
-                                <td class="fw-bold text-dark">Silhouette Score</td>
-                                <td class="text-secondary">Apakah puskesmas lebih mirip kelompoknya sendiri dibanding kelompok lain?</td>
-                                <td class="fw-bold text-dark">0,326</td>
-                                <td><span class="badge bg-warning-subtle text-dark border border-warning-subtle">Lemah (Naik dari 0,268)</span></td>
-                            </tr>
-                            <tr>
-                                <td class="text-center fw-bold text-muted">2</td>
-                                <td class="fw-bold text-dark">Davies-Bouldin Index (DBI)</td>
-                                <td class="text-secondary">Apakah dispersi internal lebih kecil dari jarak antarklaster?</td>
-                                <td class="fw-bold text-dark">0,994</td>
-                                <td><span class="badge bg-success-subtle text-success border border-success-subtle">Baik (&lt; 1,0)</span></td>
-                            </tr>
-                            <tr>
-                                <td class="text-center fw-bold text-muted">3</td>
-                                <td class="fw-bold text-dark">Calinski-Harabasz Index (CH)</td>
-                                <td class="text-secondary">Seberapa tinggi rasio varians antarklaster dibanding dalam klaster?</td>
-                                <td class="fw-bold text-dark">12,2</td>
-                                <td><span class="badge bg-success-subtle text-success border border-success-subtle">Meningkat (dari 8,6)</span></td>
-                            </tr>
-                            <tr>
-                                <td class="text-center fw-bold text-muted">4</td>
-                                <td class="fw-bold text-dark">Elbow / Inertia</td>
-                                <td class="text-secondary">Apakah K=3 merupakan jumlah kelompok yang optimal?</td>
-                                <td class="fw-bold text-dark">45,6 (K2&ndash;3) vs 18,9 (K3&ndash;4)</td>
-                                <td><span class="badge bg-success-subtle text-success border border-success-subtle">Siku Jelas di K=3</span></td>
-                            </tr>
-                            <tr>
-                                <td class="text-center fw-bold text-muted">5</td>
-                                <td class="fw-bold text-dark">ARI Antarperiode</td>
-                                <td class="text-secondary">Apakah pola Maret&ndash;April konsisten terhadap bulan Mei?</td>
-                                <td class="fw-bold text-dark">0,63</td>
-                                <td><span class="badge bg-success-subtle text-success border border-success-subtle">Sedang (Naik dari 0,39)</span></td>
-                            </tr>
-                            <tr>
-                                <td class="text-center fw-bold text-muted">6</td>
-                                <td class="fw-bold text-dark">Bootstrap BNBA (300x)</td>
-                                <td class="text-secondary">Apakah puskesmas tetap di kelompoknya saat sampel anak diacak ulang?</td>
-                                <td class="fw-bold text-dark">98,6% | ARI 0,96 | 24/24 Pasti</td>
-                                <td><span class="badge bg-success-subtle text-success border border-success-subtle">Stabil (Sampel Anak)</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <ul class="text-secondary small mb-0 ps-3" style="line-height: 1.65;">
-                    <li class="mb-1">
-                        <strong class="text-dark">Mengapa Silhouette 0,326 (Kontinum):</strong>
-                        Data riil 24 puskesmas berubah secara bertahap (<em>kontinum</em>), bukan terpisah tajam seperti data buatan (Dalmaijer et al., 2022; Mahardika &amp; Abadi, 2024). Uji reduksi <code>PCA(2)</code> memang menaikkan Silhouette ke <code>0,553</code> dengan anggota identik, namun membuang ~30% informasi asli sehingga model 8 fitur utuh tetap dipertahankan.
-                    </li>
-                    <li class="mb-1">
-                        <strong class="text-dark">Mengapa Outlier Tidak Dibuang:</strong>
-                        Puskesmas ekstrem (Alai, Bungus, Nanggalo) adalah wilayah paling kritis bagi Dinkes; berkat 3 fitur turunan, ketiganya terkelompok ke <em>Klaster Prioritas 1</em> tersendiri (3 faskes).
-                    </li>
-                    <li>
-                        <strong class="text-dark">Konsistensi &amp; Pemantauan Bulanan:</strong>
-                        <code>RobustScaler</code> tetap menghasilkan pembagian <code>15 / 6 / 3</code> yang sama. Modul unggah bulanan juga memantau pergeseran indikator (<em>drift</em>) jika melampaui <code>&plusmn; 0,5 SD</code> (Waspada) atau <code>&plusmn; 1,0 SD</code> (Kritis).
-                    </li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- 9. Arsitektur Sistem -->
-        <div class="card card-saas p-4 mb-4" id="sec-arsitektur">
+        <!-- 5. Hasil Evaluasi Model & Persebaran 24 Puskesmas -->
+        <div class="card card-saas p-4 mb-4">
             <h6 class="fw-bold text-dark text-uppercase small tracking-wide mb-3">
-                <span class="badge bg-success-subtle text-success me-1">9</span> Arsitektur Sistem Web (RANCAK GIZI)
+                <span class="badge bg-success-subtle text-success me-1">5</span> Hasil Uji Model &amp; Peta Sebaran 24 Puskesmas
+            </h6>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-3 col-6">
+                    <div class="p-3 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
+                        <div class="text-secondary small fw-bold">SILHOUETTE SCORE</div>
+                        <div class="fs-2 fw-bold text-dark my-1">0,326</div>
+                        <small class="fw-semibold d-block" style="color: #b45309;"><i class="bi bi-arrow-up-right me-1"></i>Lemah (Naik dari 0,268)</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="p-3 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
+                        <div class="text-secondary small fw-bold">DAVIES-BOULDIN (DBI)</div>
+                        <div class="fs-2 fw-bold text-dark my-1">0,994</div>
+                        <small class="text-success fw-semibold d-block"><i class="bi bi-check-circle me-1"></i>Baik &lt; 1,0 (dari 1,234)</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="p-3 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
+                        <div class="text-secondary small fw-bold">CALINSKI-HARABASZ</div>
+                        <div class="fs-2 fw-bold text-dark my-1">12,2</div>
+                        <small class="text-success fw-semibold d-block"><i class="bi bi-arrow-up-right me-1"></i>Naik dari 8,6</small>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="p-3 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
+                        <div class="text-secondary small fw-bold">UJI ACAK 300x (BOOTSTRAP)</div>
+                        <div class="fs-2 fw-bold text-dark my-1">98,6%</div>
+                        <small class="text-success fw-semibold d-block"><i class="bi bi-shield-check me-1"></i>Stabil Sampel Anak &bull; ARI 0,96 &bull; 24/24 Pasti</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Peta Persebaran Klaster PCA 2D -->
+            <div class="row g-3 align-items-center">
+                <div class="col-lg-8">
+                    <img src="{{ url_for('static', filename='img/peta_pca_puskesmas_padang_2026.png') }}"
+                         alt="Peta Persebaran Klaster 24 Puskesmas Kota Padang (PCA 2D)"
+                         class="img-fluid rounded border w-100">
+                    <div class="text-muted mt-2" style="font-size: 0.77rem;">
+                        <i class="bi bi-eye me-1"></i>
+                        <em>Peta proyeksi PCA 2D (~69,8% variasi) hanya digunakan sebagai alat bantu visualisasi di bidang datar. Model K-Means final tetap dilatih penuh pada 8 fitur utuh.</em>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="p-3 rounded-3" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
+                        <div class="fw-bold text-dark small mb-2">Ringkasan 3 Kelompok</div>
+                        <div class="mb-2 pb-2 border-bottom">
+                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle mb-1">Prioritas 1 (3 Puskesmas)</span>
+                            <div class="small text-secondary"><strong>Alai, Bungus, Nanggalo</strong> &mdash; kondisi anak dan ibu hamil paling parah.</div>
+                        </div>
+                        <div class="mb-2 pb-2 border-bottom">
+                            <span class="badge bg-warning-subtle text-dark border border-warning-subtle mb-1">Prioritas 2 (6 Puskesmas)</span>
+                            <div class="small text-secondary"><strong>Ikur Koto, Anak Air, Seberang Padang, Air Tawar, Rawang, Padang Pasir</strong> &mdash; jumlah kasus sangat banyak.</div>
+                        </div>
+                        <div>
+                            <span class="badge bg-success-subtle text-success border border-success-subtle mb-1">Prioritas 3 (15 Puskesmas)</span>
+                            <div class="small text-secondary">Wilayah lainnya &mdash; pemantauan rutin posyandu.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Eksperimen Algoritma & Pemilihan Model Terbaik (K=3) -->
+        <div class="card card-saas p-4 mb-4">
+            <h6 class="fw-bold text-dark text-uppercase small tracking-wide mb-3">
+                <span class="badge bg-success-subtle text-success me-1">6</span> Perbandingan Algoritma yang Dicoba (K=3)
+            </h6>
+            <div class="table-responsive">
+                <table class="table-saas">
+                    <thead>
+                        <tr>
+                            <th>Algoritma</th>
+                            <th>Fitur Dipakai</th>
+                            <th class="text-center">Silhouette &uarr;</th>
+                            <th class="text-center">DBI &darr;</th>
+                            <th class="text-center">CH &uarr;</th>
+                            <th>Jumlah Anggota</th>
+                            <th>Keputusan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="table-success" style="background-color: rgba(34, 197, 94, 0.08);">
+                            <td class="fw-bold text-dark">
+                                <i class="bi bi-award-fill text-success me-1"></i> K-Means + 3 Fitur Tambahan
+                            </td>
+                            <td>8 fitur (5 utama + 3 tambahan)</td>
+                            <td class="text-center fw-bold text-success">0,326</td>
+                            <td class="text-center fw-bold text-success">0,994</td>
+                            <td class="text-center fw-bold text-success">12,2</td>
+                            <td>15 / 6 / 3</td>
+                            <td><span class="badge bg-success-subtle text-success border border-success-subtle">Dipilih (Dipakai di Web)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-dark">Hierarchical Ward</td>
+                            <td>8 fitur (5 utama + 3 tambahan)</td>
+                            <td class="text-center">0,326</td>
+                            <td class="text-center">0,994</td>
+                            <td class="text-center">12,2</td>
+                            <td>15 / 6 / 3</td>
+                            <td><span class="badge bg-info-subtle text-info border border-info-subtle">Hasil Sama (Tak Bisa Prediksi Baru)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-dark">K-Means Awal</td>
+                            <td>5 indikator utama</td>
+                            <td class="text-center">0,268</td>
+                            <td class="text-center">1,234</td>
+                            <td class="text-center">8,6</td>
+                            <td>14 / 6 / 4</td>
+                            <td><span class="badge bg-secondary-subtle text-secondary border">Model Lama</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-dark">K-Medoids / PAM</td>
+                            <td>5 indikator utama</td>
+                            <td class="text-center">0,195</td>
+                            <td class="text-center">1,738</td>
+                            <td class="text-center">5,5</td>
+                            <td>11 / 7 / 6</td>
+                            <td><span class="badge bg-danger-subtle text-danger border border-danger-subtle">Ditolak (Nilai Turun)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-dark">Gaussian Mixture Model (GMM)</td>
+                            <td>5 indikator utama</td>
+                            <td class="text-center">0,163</td>
+                            <td class="text-center">1,164</td>
+                            <td class="text-center">6,0</td>
+                            <td>14 / 9 / 1</td>
+                            <td><span class="badge bg-danger-subtle text-danger border border-danger-subtle">Ditolak (Ada Kelompok Isi 1)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 7. Enam Dimensi Pengujian Model & Interpretasi -->
+        <div class="card card-saas p-4 mb-4">
+            <h6 class="fw-bold text-dark text-uppercase small tracking-wide mb-3">
+                <span class="badge bg-success-subtle text-success me-1">7</span> Enam Ukuran Pengujian Model &amp; Penjelasannya
+            </h6>
+
+            <div class="table-responsive mb-3">
+                <table class="table-saas">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">#</th>
+                            <th>Nama Ukuran Uji</th>
+                            <th>Apa yang Dicek?</th>
+                            <th>Hasil</th>
+                            <th>Kesimpulan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-center fw-bold text-muted">1</td>
+                            <td class="fw-bold text-dark">Silhouette Score</td>
+                            <td class="text-secondary">Apakah tiap kelompok terpisah jelas dari kelompok lain?</td>
+                            <td class="fw-bold text-dark">0,326</td>
+                            <td><span class="badge bg-warning-subtle text-dark border border-warning-subtle">Lemah (Naik dari 0,268)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-bold text-muted">2</td>
+                            <td class="fw-bold text-dark">Davies-Bouldin Index (DBI)</td>
+                            <td class="text-secondary">Apakah anggota di dalam kelompok cukup rapat dan tidak dempet?</td>
+                            <td class="fw-bold text-dark">0,994</td>
+                            <td><span class="badge bg-success-subtle text-success border border-success-subtle">Baik (&lt; 1,0)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-bold text-muted">3</td>
+                            <td class="fw-bold text-dark">Calinski-Harabasz (CH)</td>
+                            <td class="text-secondary">Apakah perbedaan antar kelompok jauh lebih besar dari beda di dalam kelompok?</td>
+                            <td class="fw-bold text-dark">12,2</td>
+                            <td><span class="badge bg-success-subtle text-success border border-success-subtle">Naik (dari 8,6)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-bold text-muted">4</td>
+                            <td class="fw-bold text-dark">Elbow (Grafik Siku)</td>
+                            <td class="text-secondary">Apakah 3 kelompok (K=3) adalah jumlah pembagian yang paling pas?</td>
+                            <td class="fw-bold text-dark">45,6 (K2&ndash;3) vs 18,9 (K3&ndash;4)</td>
+                            <td><span class="badge bg-success-subtle text-success border border-success-subtle">Pas di K=3</span></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-bold text-muted">5</td>
+                            <td class="fw-bold text-dark">ARI Antarperiode</td>
+                            <td class="text-secondary">Apakah kelompok bulan Maret&ndash;April mirip dengan bulan Mei?</td>
+                            <td class="fw-bold text-dark">0,63</td>
+                            <td><span class="badge bg-success-subtle text-success border border-success-subtle">Sedang (Naik dari 0,39)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="text-center fw-bold text-muted">6</td>
+                            <td class="fw-bold text-dark">Uji Acak 300x (Bootstrap)</td>
+                            <td class="text-secondary">Apakah puskesmas tetap di kelompoknya jika sampel anak diacak ulang?</td>
+                            <td class="fw-bold text-dark">98,6% | ARI 0,96 | 24/24 Pasti</td>
+                            <td><span class="badge bg-success-subtle text-success border border-success-subtle">Stabil (Sampel Anak)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <ul class="text-secondary small mb-0 ps-3" style="line-height: 1.65;">
+                <li class="mb-1">
+                    <strong class="text-dark">Kenapa Silhouette 0,326 masih lemah:</strong>
+                    Kondisi 24 puskesmas di lapangan memang saling berdekatan secara bertahap, bukan terpisah jauh. Saat kami coba ringkas ke 2 sumbu (PCA), Silhouette memang naik ke <code>0,553</code> dengan anggota kelompok yang sama persis, tetapi membuang ~30% informasi asli—jadi kami tetap memakai 8 fitur penuh.
+                </li>
+                <li class="mb-1">
+                    <strong class="text-dark">Kenapa Data Ekstrem Tidak Dibuang:</strong>
+                    Puskesmas dengan angka sangat tinggi (Alai, Bungus, Nanggalo) justru paling butuh pertolongan Dinkes; berkat 3 fitur tambahan, ketiganya terkumpul rapi di Prioritas 1.
+                </li>
+                <li>
+                    <strong class="text-dark">Pemantauan Perubahan Data Bulanan:</strong>
+                    Menu unggah otomatis memberi peringatan jika rata-rata angka bulan baru bergeser jauh dari acuan kota (<code>&ge; 0,5</code> Waspada, <code>&ge; 1,0</code> Kritis) sebagai tanda kapan model perlu dilatih ulang.
+                </li>
+            </ul>
+        </div>
+
+        <!-- 8. Arsitektur Sistem Web (RANCAK GIZI) -->
+        <div class="card card-saas p-4 mb-4">
+            <h6 class="fw-bold text-dark text-uppercase small tracking-wide mb-3">
+                <span class="badge bg-success-subtle text-success me-1">8</span> Susunan Sistem Web (Arsitektur RANCAK GIZI)
             </h6>
             <div class="row g-3 small">
                 <div class="col-md-3 col-6">
                     <div class="p-3 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
-                        <div class="fw-bold text-dark mb-1"><i class="bi bi-window-sidebar text-success me-1"></i> Frontend</div>
+                        <div class="fw-bold text-dark mb-1"><i class="bi bi-window-sidebar text-success me-1"></i> Tampilan (Frontend)</div>
                         <ul class="text-secondary mb-0 ps-3" style="font-size: 0.78rem; line-height: 1.55;">
-                            <li>HTML5 &amp; Template Jinja2</li>
-                            <li>Bootstrap 5.3 &amp; Bootstrap Icons</li>
-                            <li>CSS Kustom (<code>rancak-gizi.css</code>) &amp; Font <strong>Lexend</strong></li>
-                            <li>JavaScript (filter real-time, preset simulasi, cetak profil)</li>
+                            <li>Halaman HTML &amp; Bootstrap 5.3</li>
+                            <li>Gaya desain (<code>rancak-gizi.css</code>) &amp; Font <strong>Lexend</strong></li>
+                            <li>JavaScript untuk cari/filter tabel, isi contoh cepat, &amp; cetak profil</li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-md-3 col-6">
                     <div class="p-3 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
-                        <div class="fw-bold text-dark mb-1"><i class="bi bi-hdd-rack text-success me-1"></i> Backend</div>
+                        <div class="fw-bold text-dark mb-1"><i class="bi bi-hdd-rack text-success me-1"></i> Pengatur Web (Backend)</div>
                         <ul class="text-secondary mb-0 ps-3" style="font-size: 0.78rem; line-height: 1.55;">
-                            <li>Python + Framework <strong>Flask</strong></li>
-                            <li><code>app.py</code>: pengatur rute (<code>/</code>, <code>/upload</code>, <code>/cek-manual</code>, <code>/puskesmas/&lt;nama&gt;</code>, <code>/informasi-model</code>, <code>/ekspor</code>)</li>
-                            <li><code>model_helper.py</code>: mesin olah BNBA, 8 fitur, skor, &amp; deteksi <em>drift</em></li>
+                            <li>Python + <strong>Flask</strong></li>
+                            <li><code>app.py</code>: mengatur perpindahan semua halaman web</li>
+                            <li><code>model_helper.py</code>: membersihkan Excel, menghitung 8 fitur, &amp; memanggil model</li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-md-3 col-6">
                     <div class="p-3 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
-                        <div class="fw-bold text-dark mb-1"><i class="bi bi-cpu text-success me-1"></i> ML Engine</div>
+                        <div class="fw-bold text-dark mb-1"><i class="bi bi-cpu text-success me-1"></i> Mesin Model (ML)</div>
                         <ul class="text-secondary mb-0 ps-3" style="font-size: 0.78rem; line-height: 1.55;">
-                            <li><strong>Scikit-Learn 1.8.0</strong> (<code>pandas</code>, <code>numpy</code>)</li>
-                            <li><code>Pipeline(StandardScaler + KMeans)</code> tersimpan via <code>joblib</code></li>
-                            <li>File model: <code>model_klaster_puskesmas_2026.pkl</code> (dimuat sekali saat startup)</li>
+                            <li>Library <strong>Scikit-Learn 1.8.0</strong></li>
+                            <li>Model K-Means tersimpan dalam file <code>model_klaster_puskesmas_2026.pkl</code></li>
+                            <li>Langsung dipakai untuk memetakan data baru</li>
                         </ul>
                     </div>
                 </div>
                 <div class="col-md-3 col-6">
                     <div class="p-3 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
-                        <div class="fw-bold text-dark mb-1"><i class="bi bi-file-earmark-spreadsheet text-success me-1"></i> Data Layer</div>
+                        <div class="fw-bold text-dark mb-1"><i class="bi bi-file-earmark-spreadsheet text-success me-1"></i> Penyimpanan Data</div>
                         <ul class="text-secondary mb-0 ps-3" style="font-size: 0.78rem; line-height: 1.55;">
-                            <li>Penyimpanan berbasis file Excel (<code>openpyxl</code>)</li>
-                            <li><code>Tabel_Final_Web_DSS_Puskesmas_2026.xlsx</code> (3 sheet: Puskesmas, Kecamatan, Kartu_Skor)</li>
-                            <li>Folder <code>uploads/</code> untuk berkas BNBA unggahan</li>
+                            <li>Memakai file Excel (<code>openpyxl</code>)</li>
+                            <li><code>Tabel_Final_Web_DSS_Puskesmas_2026.xlsx</code> untuk isi Dashboard</li>
+                            <li>Folder <code>uploads/</code> menyimpan sementara file yang diunggah</li>
                         </ul>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 10. Manfaat & Batasan + 11. Rencana Pengembangan ke Depan -->
-        <div class="row g-3 mb-4">
-            <div class="col-lg-6" id="sec-manfaat">
-                <div class="card card-saas p-4 h-100">
-                    <h6 class="fw-bold text-dark text-uppercase small tracking-wide mb-2">
-                        <span class="badge bg-success-subtle text-success me-1">10</span> Manfaat &amp; Batasan
-                    </h6>
-                    <div class="small text-secondary" style="line-height: 1.6;">
-                        <strong class="text-dark">Manfaat Utama:</strong>
+        <!-- 9. Manfaat, Batasan Jujur, & Rencana Pengembangan -->
+        <div class="card card-saas p-4 mb-4">
+            <h6 class="fw-bold text-dark text-uppercase small tracking-wide mb-3">
+                <span class="badge bg-success-subtle text-success me-1">9</span> Manfaat, Batasan Jujur, &amp; Rencana ke Depan
+            </h6>
+            <div class="row g-3 small text-secondary" style="line-height: 1.6;">
+                <div class="col-lg-6">
+                    <div class="p-3 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
+                        <strong class="text-dark d-block mb-1">Manfaat Utama:</strong>
                         <ul class="mb-2 ps-3">
-                            <li>Menangkap wilayah darurat yang terlewat oleh sortir Excel biasa (seperti Puskesmas Alai).</li>
-                            <li>Membedakan fokus intervensi (klinis vs PMT massal vs rutin), mengotomatisasi olah BNBA, simulasi Cek Manual, &amp; ekspor Excel siap rapat.</li>
+                            <li>Menemukan puskesmas gawat yang sering terlewat di Excel biasa (seperti Alai).</li>
+                            <li>Membedakan jenis bantuan tiap kelompok, membersihkan data bulanan otomatis, simulasi Cek Manual, &amp; ekspor Excel siap rapat.</li>
                         </ul>
-                        <strong class="text-dark">Batasan Jujur:</strong>
+                        <strong class="text-dark d-block mb-1">Batasan Jujur:</strong>
                         <ul class="mb-0 ps-3">
-                            <li>Data baru 3 bulan (potret, bukan tren musiman); hanya menghitung balita bermasalah yang tercatat (bukan prevalensi populasi).</li>
-                            <li>Belum ada variabel penyebab (sanitasi, ekonomi, ASI); struktur klaster lemah (<code>Sil 0,326</code>); usulan tindakan belum divalidasi ahli gizi; berkas unggahan masih tersimpan di <code>uploads/</code>.</li>
+                            <li>Data baru 3 bulan dan hanya menghitung anak bermasalah yang melapor ke posyandu.</li>
+                            <li>Belum ada data sanitasi, ekonomi, &amp; ASI eksklusif; batas kelompok masih lemah (<code>0,326</code>); usulan tindakan belum dicek ahli gizi; file unggahan masih tersimpan di folder <code>uploads/</code>.</li>
                         </ul>
                     </div>
                 </div>
-            </div>
-
-            <div class="col-lg-6" id="sec-rencana">
-                <div class="card card-saas p-4 h-100">
-                    <h6 class="fw-bold text-dark text-uppercase small tracking-wide mb-2">
-                        <span class="badge bg-success-subtle text-success me-1">11</span> Rencana Pengembangan ke Depan
-                    </h6>
-                    <ol class="text-secondary small mb-0 ps-3" style="line-height: 1.65;">
-                        <li class="mb-1"><strong>Data &amp; Fitur:</strong> Memperpanjang rentang data minimal <strong>12 bulan</strong>, menambah data balita non-stunting, serta memasukkan variabel sanitasi, ekonomi keluarga, dan ASI eksklusif.</li>
-                        <li class="mb-1"><strong>Uji Lanjutan:</strong> Melakukan uji signifikansi (permutasi), uji pembanding lintas daerah (BPS/Kaggle), serta eksplorasi algoritma berbasis kerapatan/<em>spatial</em>.</li>
-                        <li class="mb-1"><strong>Keamanan &amp; Infrastruktur:</strong> Menambahkan <strong>login dua peran</strong> (Administrator &amp; Pimpinan), penghapusan otomatis file BNBA setelah diproses, dan migrasi ke database relasional.</li>
-                        <li><strong>Validasi &amp; UI:</strong> Validasi kalimat usulan oleh ahli gizi Dinkes, penyeragaman aturan <em>Tingkat</em> Cek Manual vs Dashboard, integrasi peta GIS, dan uji penerimaan pengguna (UAT).</li>
-                    </ol>
+                <div class="col-lg-6">
+                    <div class="p-3 rounded-3 h-100" style="background-color: #fafbfc; border: 1px solid var(--rg-border);">
+                        <strong class="text-dark d-block mb-1">Rencana Pengembangan ke Depan:</strong>
+                        <ol class="mb-0 ps-3">
+                            <li class="mb-1"><strong>Tambah Data &amp; Penyebab:</strong> Pakai data minimal <strong>12 bulan</strong>, tambah data balita sehat, serta data sanitasi, ekonomi, dan ASI eksklusif.</li>
+                            <li class="mb-1"><strong>Uji Tambahan:</strong> Uji data acak (permutasi) dan coba bandingkan dengan data dari daerah lain (BPS/Kaggle).</li>
+                            <li class="mb-1"><strong>Keamanan Web:</strong> Tambah halaman <strong>login petugas</strong>, hapus otomatis file data anak setelah diproses, dan pindahkan data ke database.</li>
+                            <li><strong>Validasi &amp; Peta Wilayah:</strong> Cek usulan tindakan bersama ahli gizi Dinkes, samakan aturan Tingkat di Cek Manual &amp; Dashboard, dan tambah peta lokasi puskesmas.</li>
+                        </ol>
+                    </div>
                 </div>
             </div>
         </div>
